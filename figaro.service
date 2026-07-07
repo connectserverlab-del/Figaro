@@ -1,0 +1,21 @@
+# systemd unit for Figaro (personal concierge). This VPS supports systemd, so
+# run it as a persistent service. Secrets go here as Environment= or in an
+# EnvironmentFile — never in the repo.
+# Install: sudo cp figaro.service /etc/systemd/system/
+#          sudo systemctl daemon-reload && sudo systemctl enable --now figaro
+[Unit]
+Description=Figaro personal concierge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=figaro
+WorkingDirectory=/opt/figaro
+EnvironmentFile=/opt/figaro/figaro.env
+ExecStart=/usr/bin/python3 server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
