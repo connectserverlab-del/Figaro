@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+figaro_state.json
+figaro.env
+.env
+.venv/
